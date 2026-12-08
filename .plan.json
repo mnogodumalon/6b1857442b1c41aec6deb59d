@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Wunsch lautet nur „test“. Ich baue daher eine einfache Testverwaltung: Testeinträge mit Titel, Beschreibung, Testdatum, Status (Offen, In Arbeit, Abgeschlossen), Ergebnis „Test bestanden“, Bewertung und Bemerkungen. Anlegen, Suchen und Bearbeiten laufen über die Standardfunktionen der Plattform. Das Dashboard zeigt, wie viele Tests offen, in Arbeit und abgeschlossen sind.",
+    "outside_users": [],
+    "roles": [
+      "Tester",
+      "Testverantwortliche"
+    ],
+    "main_tasks": [
+      "Testeinträge anlegen und bearbeiten",
+      "Teststatus verfolgen",
+      "Testergebnis und Bewertung festhalten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Tester",
+        "role": "standard",
+        "apps": [
+          "testeintraege"
+        ]
+      },
+      {
+        "persona": "Testverantwortliche",
+        "role": "datenverarbeitung",
+        "apps": [
+          "testeintraege"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "test-abschliessen",
+      "label": {
+        "de": "Test abschließen",
+        "en": "Complete test"
+      },
+      "description": "Ein Testeintrag wird mit Ergebnis, Bewertung und Bemerkungen abgeschlossen. Der Status wird dabei auf „Abgeschlossen“ gesetzt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "testeintraege",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "bestanden": "user",
+            "bewertung": "user",
+            "bemerkungen": "user",
+            "testdatum": "user",
+            "status": "fixed:abgeschlossen"
+          },
+          "multiple": false,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `test-abschliessen` — Test abschließen\nEin Testeintrag wird mit Ergebnis, Bewertung und Bemerkungen abgeschlossen. Der Status wird dabei auf „Abgeschlossen“ gesetzt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useTestAbschliessenFlow } from '@/lib/journey/flows/TestAbschliessen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `testeintraege`: `{...flow.picks.testeintraege.select} {...flow.pick('testeintraege')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offenen oder laufenden Testeintrag aus der Liste wählen\n2. Ergebnis „Test bestanden“, Bewertung und Bemerkungen erfassen\n3. Testdatum bestätigen und Test abschließen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `testeintraege`:\n    - `bestanden`: the user enters it (bind it through the layer: form.field/…)\n    - `bewertung`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkungen`: the user enters it (bind it through the layer: form.field/…)\n    - `testdatum`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `abgeschlossen` — set it in the plan step's values, never ask\n\n## Reads\n- `testeintraege` columns titel, testdatum, status\n\n## Success page\n- shows: `testeintraege.titel`, `testeintraege.status`, `testeintraege.bestanden`\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Testeinträge anlegen, bearbeiten und löschen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Testeinträge durchsuchen und sortieren",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Übersicht der Tests je Status",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "testeintraege": {
+      "bestanden": "intent:test-abschliessen",
+      "bewertung": "intent:test-abschliessen",
+      "bemerkungen": "intent:test-abschliessen",
+      "testdatum": "intent:test-abschliessen",
+      "status": "intent:test-abschliessen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Testeinträge nach Status",
+      "Offene Tests",
+      "Bestandene Tests"
+    ],
+    "hints": [
+      "Der Wunsch ist sehr knapp, daher gibt es nur die Standardansicht der Testeinträge."
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

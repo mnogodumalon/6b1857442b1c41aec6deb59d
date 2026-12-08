@@ -1,0 +1,13 @@
+{
+  "entities": {
+    "Testeinträge": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "testdatum",
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur eine einzelne Bewertung ohne numerische Berechnungskette oder Datumspaar gibt."
+    }
+  }
+}

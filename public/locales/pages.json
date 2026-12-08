@@ -1,0 +1,21 @@
+{
+  "pages": {
+    "en": {
+      "Ablauf „Test abschließen“ geöffnet": "\"Complete Test\" flow opened",
+      "Abschließen": "Complete",
+      "Alle Tests sind abgeschlossen — lege einen neuen Testeintrag an.": "All tests are completed — create a new test entry.",
+      "Als Nächstes zu testen": "Next to Test",
+      "Bestanden": "Passed",
+      "Im Ablauf „Test abschließen“ bestätigen": "Confirm in the \"Complete Test\" flow",
+      "Kein Datum": "No Date",
+      "Neuer Test": "New Test",
+      "Nichts offen — alles abgeschlossen.": "Nothing open — all completed.",
+      "Noch keine": "None yet",
+      "Ohne Titel": "Untitled",
+      "Status bitte im Eintrag bearbeiten": "Please edit the status in the entry",
+      "{0} offene Tests — als Nächstes: {1}": "{0} open tests — next: {1}",
+      "Ø Bewertung": "Avg. Rating"
+    }
+  },
+  "v": 1
+}
